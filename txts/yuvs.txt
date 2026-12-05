@@ -1,0 +1,10 @@
+../lfctest/ce/results/jplm_ssim_estimate_results/Bikes/decoded/yuv/Bikes_015_11_11_625x434_yuv444p10le.yuv
+../lfctest/ce/results/jplm_ssim_estimate_results/Bikes/decoded/yuv/Bikes_03_11_11_625x434_yuv444p10le.yuv
+../lfctest/ce/results/jplm_ssim_estimate_results/Bikes/decoded/yuv/Bikes_12_11_11_625x434_yuv444p10le.yuv
+../lfctest/ce/results/jplm_ssim_estimate_results/Bikes/decoded/yuv/Bikes_3_11_11_625x434_yuv444p10le.yuv
+../lfctest/ce/results/jplm_ssim_estimate_results/Bikes/decoded/yuv/Bikes_96_11_11_625x434_yuv444p10le.yuv
+../lfctest/ce/results/jplm_ssim_estimate_results/Danger_de_Mort/decoded/yuv/Danger_de_Mort_015_11_11_625x434_yuv444p10le.yuv
+../lfctest/ce/results/jplm_ssim_estimate_results/Danger_de_Mort/decoded/yuv/Danger_de_Mort_03_11_11_625x434_yuv444p10le.yuv
+../lfctest/ce/results/jplm_ssim_estimate_results/Danger_de_Mort/decoded/yuv/Danger_de_Mort_12_11_11_625x434_yuv444p10le.yuv
+../lfctest/ce/results/jplm_ssim_estimate_results/Danger_de_Mort/decoded/yuv/Danger_de_Mort_3_11_11_625x434_yuv444p10le.yuv
+../lfctest/ce/results/jplm_ssim_estimate_results/Danger_de_Mort/decoded/yuv/Danger_de_Mort_96_11_11_625x434_yuv444p10le.yuv
