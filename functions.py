@@ -79,23 +79,23 @@ def comparar_implementacoes_lf(dfs, colors, labels, name_lfs, i, f, txs=[1.5, 3,
     return ax
 
 def just_errors_lf(dfs_erro, df_ref, labels, colors, i, f, name="", txs=[1.5, 3, 12, 30, 96], ax=None, loc = 'upper right'):
-    if ax is None:
-        _, ax = plt.subplots()
+	if ax is None:
+		_, ax = plt.subplots()
 
-    for df, color, label in zip(dfs_erro, colors, labels):
-        erro_relativa = ((df_ref.iloc[i:f] - df.iloc[i:f]) / df_ref.iloc[i:f]).mean(axis=1, skipna=True) * 100
-        ax.plot(txs, erro_relativa, "-o", label=label, color=color, markersize=4)
+	for df, color, label in zip(dfs_erro, colors, labels):
+		erro_relativa = ((df_ref.iloc[i:f] - df.iloc[i:f]) / df_ref.iloc[i:f]).mean(axis=1, skipna=True) * 100
+		ax.plot(txs, erro_relativa, "-o", label=label, color=color, markersize=4)
 
-    ax.set_title(f"{name}", loc="left")
-    ax.set_xscale("log")
-    ax.set_xlabel("BPP")
-    ax.set_xticks(txs)
-    ax.set_xticklabels(txs)
-    ax.set_ylabel("Relative Error (%)")
-    ax.grid(True, linestyle = '--', alpha = 0.3)
-    ax.legend(loc = loc, title = 'SSIMs')
-
-    return ax
+	ax.set_title(f"{name}", loc="left")
+	ax.set_xscale("log")
+	ax.set_xlabel("BPP")
+	ax.set_xticks(txs)
+	ax.set_xticklabels(txs)
+	ax.set_ylabel("Relative Error (%)")
+	ax.set_ylim([-10, 5])
+	ax.grid(True, linestyle = '--', alpha = 0.3)
+	ax.legend(loc = loc, title = 'SSIMs')
+	return ax
 
 def comparing_errors_lf(dfs_erro, df_ref, labels, colors, i, f, txs=[1.5, 3, 12, 30, 96], ax=None, com_barra = True, loc = 'upper right', name_lf = False):
     if ax is None:
