@@ -1,4 +1,0 @@
-*/logs/*.json
-*/logs/*.json
-*/logs/*.json
-*/logs/*.json
