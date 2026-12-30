@@ -26,6 +26,18 @@ def jpeg_compress(orig, quality = 75):
 	buffer.seek(0)
 	return np.array(Image.open(buffer))
 
+def get_mean_std(df, axis):
+
+	if axis == 0:
+		df.loc['mean'] = df.mean(axis = 0, skipna = True)
+		df.loc['std'] = df.iloc[:-1].std(axis=0, skipna=True)
+
+	else:
+		df['mean'] = df.mean(axis = 1, skipna = True)
+		df['std'] = df.drop(columns=['mean']).std(axis=1, skipna=True)
+
+	return df
+
 def MSE(orig, pred):
 	mse = np.mean(np.square(orig.astype(np.float64) - pred.astype(np.float64)))
 	return mse
@@ -60,7 +72,8 @@ def comparing_implementations(means, labels, colors, errors, title, xticks = [i 
 	ax.set_xlim([min(xticks)-5, max(xticks)+10])
 	return ax, fig
 
-def comparar_implementacoes_lf(dfs, colors, labels, lf_name, i, f, txs=[1.5, 3, 12, 30, 96], ax=None, loc = 'best'):
+def comparar_implementacoes_lf(dfs, colors, labels, lf_name, i, f, txs = [0.015, 0.03, 0.12, 0.3, 0.96], ax=None, loc = 'best'):
+
 	if ax is None:
 		fig, ax = plt.subplots(figsize=(4, 4))
 
@@ -82,8 +95,8 @@ def just_errors_lf(dfs_erro, df_ref, labels, colors, i, f, name="", txs=[1.5, 3,
 		_, ax = plt.subplots()
 
 	for df, color, label in zip(dfs_erro, colors, labels):
-		erro_relativa = ((df_ref.iloc[i:f] - df.iloc[i:f]) / df_ref.iloc[i:f]).mean(axis=1, skipna=True) * 100
-		ax.plot(txs, erro_relativa, "-o", label=label, color=color, markersize=4)
+		erro_relativo = ((df_ref.iloc[i:f] - df.iloc[i:f].iloc[i:f]) / df_ref.iloc[i:f]).mean(axis=1, skipna=True) * 100
+		ax.plot(txs, erro_relativo, "-o", label=label, color=color, markersize=4)
 
 	ax.set_title(f"{name}", loc="left")
 	ax.set_xscale("log")
@@ -102,6 +115,7 @@ def comparing_errors_lf(dfs_erro, df_ref, labels, colors, i, f, txs=[1.5, 3, 12,
 
 	if com_barra:
 		for df, color, label in zip(dfs_erro, colors, labels):
+
 			erro_media = ((df_ref.iloc[i:f] - df.iloc[i:f]) / df_ref.iloc[i:f]).mean(axis=1, skipna=True) * 100
 			erro_std = ((df_ref.iloc[i:f] - df.iloc[i:f]) / df_ref.iloc[i:f]).std(axis=1, skipna=True) * 100
 
@@ -117,7 +131,7 @@ def comparing_errors_lf(dfs_erro, df_ref, labels, colors, i, f, txs=[1.5, 3, 12,
 	else:
 		ax.set_title('Erro relativo (%)', loc = 'left')
 
-	ax.legend(loc = loc, title = 'SSIMs')
+	# ax.legend(loc = loc, title = 'SSIMs')
 	ax.set_xscale('log')
 	ax.set_xlabel('BPP')
 	ax.set_xticks(txs)
